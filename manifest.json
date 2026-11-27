@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "親情重量測量系統｜無人簽收 UNCLAIMED",
+  "short_name": "親情重量",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e5e2d9",
+  "theme_color": "#e5e2d9",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

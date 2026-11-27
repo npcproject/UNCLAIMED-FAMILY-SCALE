@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="親情重量">
+<meta name="theme-color" content="#e5e2d9">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>親情重量測量系統｜無人簽收 UNCLAIMED</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 頂部系統列：所有階段共用 -->
+<header class="bar">
+  <span data-t="brand">NPC project ｜ 情感物流轉運所</span>
+  <span id="statusText">狀態：待機</span>
+</header>
+
+<main>
+  <!-- 第一階段：待機首頁 -->
+  <section class="stage active" id="s-idle">
+    <p class="mono small" data-t="idleCode">貨區 03 ／ 親情 ／ 計量裝置</p>
+    <h1 data-t="title">親情重量測量系統</h1>
+    <p class="lead" data-t="lead">有些重量，無法以公斤計算。</p>
+    <div class="scale-line" aria-hidden="true"><i></i></div>
+    <button class="btn" id="btnStart" data-t="start">開始測量</button>
+  </section>
+
+  <!-- 第二階段：資料輸入 -->
+  <section class="stage" id="s-input">
+    <h2 data-t="inputTitle">請登記要測量的貨品</h2>
+    <div class="input-grid">
+    <div class="input-left">
+    <div class="field">
+      <p class="label" data-t="whoLabel">測量對象</p>
+      <div class="choices" id="whoChoices">
+        <button class="choice" data-who="父親">父親</button>
+        <button class="choice" data-who="母親">母親</button>
+        <button class="choice" data-who="家人">其他家人</button>
+      </div>
+    </div>
+    <div class="ages">
+      <div class="field">
+        <p class="label">對方目前的年齡</p>
+        <div class="stepper">
+          <button class="step" id="ageMinus" aria-label="減少">−</button>
+          <input class="age-input" id="ageInput" type="text" inputmode="numeric" maxlength="3" placeholder="--" aria-label="對方年齡">
+          <button class="step" id="agePlus" aria-label="增加">＋</button>
+          <span class="mono unit">歲</span>
+        </div>
+      </div>
+      <div class="field">
+        <p class="label">你目前的年齡</p>
+        <div class="stepper">
+          <button class="step" id="myAgeMinus" aria-label="減少">−</button>
+          <input class="age-input" id="myAgeInput" type="text" inputmode="numeric" maxlength="3" placeholder="--" aria-label="你的年齡">
+          <button class="step" id="myAgePlus" aria-label="增加">＋</button>
+          <span class="mono unit">歲</span>
+        </div>
+      </div>
+    </div>
+    </div>
+    <!-- 畫面數字鍵：輸入到目前亮框的欄位 -->
+    <div class="keypad" id="keypad">
+      <button class="key" data-k="1">1</button>
+      <button class="key" data-k="2">2</button>
+      <button class="key" data-k="3">3</button>
+      <button class="key" data-k="4">4</button>
+      <button class="key" data-k="5">5</button>
+      <button class="key" data-k="6">6</button>
+      <button class="key" data-k="7">7</button>
+      <button class="key" data-k="8">8</button>
+      <button class="key" data-k="9">9</button>
+      <button class="key fn" data-k="clear">清除</button>
+      <button class="key" data-k="0">0</button>
+      <button class="key fn" data-k="del">刪除</button>
+    </div>
+    </div>
+    <!-- 共餐頻率：選項由 script.js 的 CONFIG.mealOptions 產生 -->
+    <div class="meal">
+      <p class="label">你平均多久會與這位家人一起吃一次飯？</p>
+      <div class="meal-grid" id="mealChoices"></div>
+    </div>
+    <p class="error" id="errMsg" role="alert"></p>
+    <button class="btn" id="btnCalc" data-t="calc">開始計算</button>
+  </section>
+
+  <!-- 第三階段：測量中 -->
+  <section class="stage" id="s-loading">
+    <p class="mono small" id="loadNo"></p>
+    <p class="lead" id="loadText"></p>
+    <div class="progress"><i id="loadBar"></i></div>
+    <p class="mono readout"><span id="loadNum">000.0</span> kg‑時</p>
+  </section>
+
+  <!-- 第四階段：測量結果 -->
+  <section class="stage" id="s-result">
+    <p class="mono small" id="reportNo"></p>
+    <div id="resultBody">
+      <div class="lcd rv" id="rvDays">
+        <p class="mono small" id="whoTag"></p>
+        <p class="days"><span id="daysNum">0</span><span class="daysUnit">天</span></p>
+        <p class="mono small" data-t="daysCap">相處時間情境換算</p>
+        <p class="mono small" id="baseTag"></p>
+      </div>
+      <div class="pair">
+        <div class="item rv" id="rvMeal"><b id="mealNum">0</b><span><span id="mealCap">頓 還能一起吃的飯</span><small class="basis" id="mealBasis">以目前的相處頻率推算</small></span></div>
+        <div class="item rv" id="rvNy"><b id="nyNum">0</b><span data-t="nyCap">次 還能一起過的農曆新年</span></div>
+      </div>
+    </div>
+    <p class="over rv" id="overText" hidden></p>
+    <p class="quote rv" id="rvQuote" data-t="quote">原來，那些我們以為還有很多的日子，也能被數完。</p>
+    <p class="note rv" id="rvNote" data-t="note">以上數據僅為情境模擬，不代表個人實際壽命或未來相處次數。</p>
+    <div class="actions rv" id="rvBtns">
+      <button class="btn ghost" id="btnExt">如果，我們再多吃幾頓飯呢？</button>
+      <button class="btn ghost" id="btnRedo" data-t="redo">重新測量</button>
+      <button class="btn" id="btnEnd" data-t="end">結束測量</button>
+    </div>
+  </section>
+  <!-- 延伸互動：如果，我們再多吃幾頓飯呢？ -->
+  <section class="stage" id="s-extend">
+    <h2>如果，我們再多吃幾頓飯呢？</h2>
+    <div class="ext-cmp">
+      <div class="item"><span id="extBaseLbl"></span><b id="extBase">0</b><span id="extBaseUnit">頓</span></div>
+      <div class="item"><span id="extNewLbl">請選擇頻率</span><b id="extNew">--</b><span id="extNewUnit">頓</span></div>
+    </div>
+    <p class="ext-diff" id="extDiff"></p>
+    <div class="meal-grid" id="extChoices"></div>
+    <p class="quote">時間的長度或許無法決定，但相處的方式仍有改變的可能。</p>
+    <p class="note" id="extScope"></p>
+    <div class="actions">
+      <button class="btn ghost" id="btnBack">返回測量報告</button>
+      <button class="btn" id="btnEnd2">結束測量</button>
+    </div>
+  </section>
+</main>
+<!-- 閒置自動返回前的提示 -->
+<div class="warn" id="idleWarn" hidden><span id="idleWarnText"></span></div>
+<script src="script.js"></script>
+</body>
+</html>

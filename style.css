@@ -1,0 +1,134 @@
+/* ===== 色彩集中管理：依展覽主視覺修改這裡即可 ===== */
+:root{
+  --paper:#e5e2d9;      /* 頁面底色（牛皮紙灰）*/
+  --paper-2:#d9d5c9;    /* 次要底色、分隔線 */
+  --ink:#22271f;        /* 主要文字 */
+  --ink-soft:#5d6358;   /* 次要文字 */
+  --lcd-bg:#2b3328;     /* 電子顯示器底色 */
+  --lcd-text:#dbe8a6;   /* 電子顯示器數字 */
+  --accent:#b5432c;     /* 標籤紅：按鈕、提示 */
+  --accent-ink:#fbf6ec; /* 按鈕上的文字 */
+  --font-mono:"SF Mono","Menlo","Courier New",ui-monospace,monospace;
+  --font-sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --fade:600ms;         /* 畫面切換時間 */
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-sans);display:flex;flex-direction:column;
+  overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;touch-action:manipulation;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.mono{font-family:var(--font-mono);letter-spacing:.06em}
+.small{font-size:clamp(14px,1.8vmin,20px);color:var(--ink-soft)}
+.bar{display:flex;justify-content:space-between;padding:2.2vmin 4vmin;border-bottom:2px solid var(--ink);
+  font-family:var(--font-mono);font-size:clamp(13px,1.7vmin,19px);color:var(--ink-soft)}
+main{flex:1;position:relative;min-height:0}
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3.2vmin;padding:4vmin 6vmin;text-align:center;opacity:0;visibility:hidden;transition:opacity var(--fade),visibility var(--fade)}
+.stage.active{opacity:1;visibility:visible}
+h1{font-size:clamp(44px,9vmin,110px);font-weight:900;letter-spacing:.08em}
+h2{font-size:clamp(28px,5vmin,60px);font-weight:700;letter-spacing:.06em}
+.lead{font-size:clamp(22px,3.6vmin,44px);letter-spacing:.12em}
+/* 待機：一條小方塊在秤線上緩慢擺動 */
+.scale-line{width:min(60vmin,520px);height:2px;background:var(--ink);position:relative;margin:1vmin 0 3vmin}
+.scale-line i{position:absolute;top:-9px;left:0;width:20px;height:20px;background:var(--accent);animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{to{left:calc(100% - 20px)}}
+/* 按鈕：大面積觸控 */
+.btn{min-width:min(44vmin,380px);min-height:72px;padding:0 6vmin;font:700 clamp(22px,3.2vmin,36px) var(--font-sans);letter-spacing:.2em;
+  color:var(--accent-ink);background:var(--accent);border:0;border-radius:6px;cursor:pointer;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.field{display:flex;flex-direction:column;align-items:center;gap:1.6vmin}
+.label{font-size:clamp(18px,2.6vmin,30px);color:var(--ink-soft);letter-spacing:.12em}
+.choices{display:flex;gap:2vmin;flex-wrap:wrap;justify-content:center}
+.choice{min-width:20vmin;min-height:72px;padding:0 3vmin;font:600 clamp(20px,3vmin,34px) var(--font-sans);background:transparent;
+  color:var(--ink);border:2px solid var(--ink);border-radius:6px;cursor:pointer}
+.choice.on{background:var(--ink);color:var(--paper)}
+.stepper{display:flex;align-items:center;gap:2vmin}
+.step{width:76px;height:76px;font:700 40px var(--font-mono);background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:6px;cursor:pointer}
+.age-input{width:15vmin;min-width:120px;height:92px;text-align:center;font:700 clamp(48px,8vmin,90px) var(--font-mono);color:var(--lcd-text);
+  background:var(--lcd-bg);border:0;border-radius:6px;outline:none}
+.age-input.active{box-shadow:0 0 0 3px var(--accent)}
+.unit{font-size:clamp(20px,3vmin,32px)}
+.error{min-height:1.6em;font-size:clamp(16px,2.4vmin,26px);color:var(--accent)}
+/* 測量中 */
+.progress{width:min(70vmin,600px);height:18px;border:2px solid var(--ink);padding:2px}
+.progress i{display:block;height:100%;width:0;background:var(--ink)}
+.readout{font-size:clamp(28px,5vmin,56px)}
+/* 結果 */
+.lcd{background:var(--lcd-bg);color:var(--lcd-text);padding:3vmin 8vmin;border-radius:8px;width:min(86vw,900px)}
+.lcd .small{color:var(--lcd-text);opacity:.7}
+.days{font-family:var(--font-mono);line-height:1.05;margin:1vmin 0}
+#daysNum{font-size:clamp(80px,19vmin,230px);font-weight:700;letter-spacing:.02em}
+.daysUnit{font-size:clamp(28px,5vmin,60px);margin-left:1.5vmin}
+.pair{display:flex;gap:2vmin;margin-top:2.4vmin;width:min(86vw,900px)}
+.item{flex:1;border:2px solid var(--ink);border-radius:6px;padding:2vmin;display:flex;flex-direction:column;gap:.6vmin}
+.item b{font:700 clamp(44px,8vmin,96px) var(--font-mono)}
+.item span{font-size:clamp(15px,2.2vmin,26px);color:var(--ink-soft)}
+.over{font-size:clamp(26px,4vmin,48px);letter-spacing:.1em;padding:6vmin 0}
+.quote{font-size:clamp(20px,3.2vmin,38px);letter-spacing:.1em;line-height:1.6;max-width:80vw}
+.note{font-size:clamp(14px,1.9vmin,22px);color:var(--ink-soft);max-width:80vw}
+.actions{display:flex;gap:3vmin}
+/* 結果依序淡入（時間在 script.js 控制）*/
+.rv{opacity:0;transform:translateY(10px);transition:opacity 900ms,transform 900ms}
+.rv.show{opacity:1;transform:none}
+[hidden]{display:none!important}
+@media (orientation:portrait){.pair{flex-direction:column}.item{flex-direction:row;align-items:baseline;gap:2vmin;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.scale-line i{animation:none}}
+
+/* 兩個年齡欄位：橫式並排，直式（空間不足時）自動換行 */
+.ages{display:flex;gap:4vmin 6vmin;flex-wrap:wrap;justify-content:center}
+.step{width:68px;height:68px}
+
+/* 畫面數字鍵 */
+.input-grid{display:flex;align-items:center;justify-content:center;gap:5vmin}
+.input-left{display:flex;flex-direction:column;align-items:center;gap:3vmin}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vmin;width:min(40vmin,300px)}
+.key{min-height:clamp(54px,8.2vmin,80px);font:700 clamp(22px,3.4vmin,36px) var(--font-mono);color:var(--ink);background:transparent;
+  border:2px solid var(--ink);border-radius:6px;cursor:pointer}
+.key.fn{font:600 clamp(16px,2.4vmin,26px) var(--font-sans);letter-spacing:.1em}
+.key:active{background:var(--ink);color:var(--paper)}
+@media (orientation:portrait){.input-grid{flex-direction:column;gap:3vmin}.keypad{width:min(58vmin,440px)}}
+
+/* 共餐頻率選項（5 欄，兩列排完 9 個） */
+.meal{display:flex;flex-direction:column;align-items:center;gap:1.2vmin;width:min(92vw,900px)}
+.meal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2vmin;width:100%}
+.meal-opt{min-height:clamp(52px,7.4vmin,68px);padding:0 1vmin;font:600 clamp(15px,2.2vmin,22px)/1.25 var(--font-sans);color:var(--ink);
+  background:transparent;border:2px solid var(--ink);border-radius:6px;cursor:pointer}
+.meal-opt.on{background:var(--ink);color:var(--paper)}
+/* 輸入頁新增一題後，略為收緊間距讓整頁維持單一畫面 */
+#s-input{gap:2vmin}
+#s-input .label{font-size:clamp(16px,2.2vmin,26px)}
+#s-input .choice{min-height:60px}
+#s-input .step{width:60px;height:60px}
+#s-input .age-input{height:76px}
+#s-input .key{min-height:clamp(44px,6.6vmin,64px)}
+/* 結果頁：共餐數字下方的小字、「尚未計量」 */
+.basis{display:block;margin-top:.4vmin;font-size:clamp(12px,1.6vmin,18px);color:var(--ink-soft)}
+.item b.na{font-size:clamp(30px,5vmin,60px)}
+
+/* 防止拖曳、選取 */
+img,a{-webkit-user-drag:none;user-drag:none}
+/* 結果頁底部三顆按鈕：縮小寬度，空間不足時換行 */
+.actions{flex-wrap:wrap;justify-content:center}
+.actions .btn{min-width:0;padding:0 3vmin;font-size:clamp(18px,2.6vmin,30px)}
+/* 延伸互動 */
+.ext-cmp{display:flex;gap:2vmin;width:min(86vw,900px)}
+.ext-cmp .item{flex-direction:column;align-items:center}
+.ext-diff{min-height:1.6em;font-size:clamp(22px,3.4vmin,40px);letter-spacing:.1em}
+#extChoices{width:min(92vw,900px)}
+/* 閒置提示 */
+.warn{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:2.4vmin 4vmin calc(2.4vmin + env(safe-area-inset-bottom));
+  background:var(--ink);color:var(--paper);text-align:center;font:600 clamp(18px,2.8vmin,30px) var(--font-sans);letter-spacing:.1em}
+
+/* 較矮的橫式螢幕（例如 iPad 1024×768）：進一步收緊輸入頁，讓整頁在單一畫面內 */
+@media (orientation:landscape) and (max-height:800px){
+  #s-input{gap:1.2vmin;padding-top:1.6vmin;padding-bottom:1.6vmin}
+  #s-input h2{font-size:clamp(22px,3.8vmin,40px)}
+  #s-input .choice{min-height:52px}
+  #s-input .step{width:52px;height:52px;font-size:30px}
+  #s-input .age-input{height:62px;font-size:clamp(36px,6.4vmin,60px)}
+  #s-input .key{min-height:42px}
+  #s-input .meal-opt{min-height:48px}
+  #s-input .input-left{gap:1.6vmin}
+  #s-input .error{min-height:1.2em}
+}
