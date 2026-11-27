@@ -167,7 +167,8 @@ function showResult(age, myAge, mealIdx){
   $("daysNum").textContent = "0"; $("mealNum").textContent = "0"; $("mealNum").classList.remove("na"); $("nyNum").textContent = "0";
   $("rvDays").hidden = $("rvNy").hidden = r.special;     // 特殊畫面：只留共餐區塊
   $("overText").hidden = !r.special; $("overText").textContent = CONFIG.messages.special;
-  $("mealCap").textContent = (r.special ? "頓 接下來的一年，還能一起吃的飯" : "頓 還能一起吃的飯"); $("mealBasis").hidden = false;
+$("mealCap").textContent = (r.special ? "接下來的一年，還能一起吃的飯" : "還能一起吃的飯"); $("mealBasis").hidden = false;
+$("mealUnit").style.display = r.meals === null ? "none" : "";
   const show = (id, ms) => later(()=>$(id).classList.add("show"), ms), g = CONFIG.revealGapMs;
   const meal = ms => {             // 共餐區塊：有頻率→數字跳動；沒有固定頻率→尚未計量
     show("rvMeal", ms);
