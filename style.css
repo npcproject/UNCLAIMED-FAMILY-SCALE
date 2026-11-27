@@ -91,7 +91,7 @@ h2{font-size:clamp(28px,5vmin,60px);font-weight:700;letter-spacing:.06em}
 
 /* 共餐頻率選項（5 欄，兩列排完 9 個） */
 .meal{display:flex;flex-direction:column;align-items:center;gap:1.2vmin;width:min(92vw,900px)}
-.meal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2vmin;width:100%}
+.meal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vmin;width:100%}
 .meal-opt{min-height:clamp(52px,7.4vmin,68px);padding:0 1vmin;font:600 clamp(15px,2.2vmin,22px)/1.25 var(--font-sans);color:var(--ink);
   background:transparent;border:2px solid var(--ink);border-radius:6px;cursor:pointer}
 .meal-opt.on{background:var(--ink);color:var(--paper)}
