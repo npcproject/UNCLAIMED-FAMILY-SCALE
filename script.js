@@ -14,18 +14,14 @@ const CONFIG = {
   // 共餐頻率選項：label 為按鈕文字、perYear 為「一年約吃幾頓」（null＝沒有固定頻率，不推算）
   specialYears: 1,        // 年齡已達基準時，以「接下來的一年」換算
   idleWarnSec: 10,       // 自動返回前幾秒顯示提示
-  mealOptions:[
-    {label:"幾乎每天",perYear:350},
-    {label:"每週 3 次",perYear:3*365.25/7},
-    {label:"每週 2 次",perYear:2*365.25/7},
-    {label:"每週 1 次",perYear:365.25/7},
-    {label:"每兩週 1 次",perYear:365.25/14},
-    {label:"每月 1 次",perYear:12},
-    {label:"每三個月 1 次",perYear:4},
-    {label:"每半年 1 次",perYear:2},
-    {label:"每年 1 次",perYear:1},
-    {label:"沒有固定頻率",perYear:null}
-  ],
+mealOptions:[
+  {label:"幾乎每天",perYear:350},
+  {label:"每週 1 次",perYear:365.25/7},
+  {label:"每月 1 次",perYear:12},
+  {label:"每三個月 1 次",perYear:4},
+  {label:"每年 1 次",perYear:1},
+  {label:"沒有固定頻率",perYear:null}
+],
   mealNA:"尚未計量",     // 沒有固定頻率時，共餐數字區塊顯示的文字
   loadingTexts: ["正在讀取貨品資訊……","正在換算時間重量……","正在生成測量報告……"],
   texts: {               // 待機頁等靜態文案（對應 index.html 的 data-t）
