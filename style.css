@@ -132,3 +132,17 @@ img,a{-webkit-user-drag:none;user-drag:none}
   #s-input .input-left{gap:1.6vmin}
   #s-input .error{min-height:1.2em}
 }
+
+
+/* 測量結果：數字與單位排列 */
+.result-number {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+}
+
+.result-number .result-unit {
+  font-size: 20px;
+  font-weight: 400;
+}
