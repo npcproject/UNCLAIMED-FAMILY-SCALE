@@ -23,16 +23,16 @@ mealOptions:[
   {label:"沒有固定頻率",perYear:null}
 ],
   mealNA:"尚未計量",     // 沒有固定頻率時，共餐數字區塊顯示的文字
-  loadingTexts: ["正在讀取貨品資訊……","正在換算時間重量……","正在生成測量報告……"],
+loadingTexts: ["正在讀取資訊……","正在核算時間存量……","正在核對剩餘庫存……"],
   texts: {               // 待機頁等靜態文案（對應 index.html 的 data-t）
-    title:"親情重量測量系統", lead:"有些重量，無法以公斤計算。", start:"開始測量",
-    calc:"開始計算", redo:"重新測量", end:"結束測量",
+  title:"時間庫存盤點系統", lead:"有些重量，無法以公斤計算。", start:"開始盤點",
+calc:"核算庫存", redo:"重新盤點", end:"結束作業",
     quote:"原來，那些我們以為還有很多的日子，也能被數完。",
     note:"以上數據僅為情境模擬，不代表個人實際壽命或未來相處次數。"
   },
   messages:{
     special:"有些時間，無法用剩餘來衡量。",
-    noWho:"請先選擇測量對象。", noAge:"請輸入對方目前的年齡。", noMyAge:"請輸入你目前的年齡。", noMeal:"請選擇你們一起吃飯的頻率。",
+   noWho:"請先選擇盤點對象。", noAge:"請輸入對方目前的年齡。", noMyAge:"請輸入你目前的年齡。", noMeal:"請選擇你們一起吃飯的頻率。",
     badAge:"對方年齡請輸入 1 到 120 之間的整數。", badMyAge:"你的年齡請輸入 1 到 120 之間的整數。",
     over:"有些時間，已經無法透過數字衡量。"
   }
@@ -155,9 +155,9 @@ function runLoading(age, myAge, mealIdx){
 function showResult(age, myAge, mealIdx){
   const r = calculate(age, myAge, mealIdx);
   cur = { ...r, meal: mealIdx };
-  go("s-result","報告完成");
-  $("reportNo").textContent = "測量報告 NO." + pad(Math.floor(Math.random()*9000)+1000);
-  $("whoTag").textContent = "貨品：" + (who==="家人" ? "其他家人" : who) + "　／　" + age + " 歲";
+ go("s-result","盤點完成");
+ $("reportNo").textContent = "庫存盤點報告 NO." + pad(Math.floor(Math.random()*9000)+1000);
+  $("whoTag").textContent = "盤點對象：" + (who==="家人" ? "其他家人" : who) + "　／　" + age + " 歲";
   $("baseTag").textContent = "以 " + CONFIG.lifespan + " 歲為情境模擬基準";
   document.querySelectorAll(".rv").forEach(e=>e.classList.remove("show"));
   $("daysNum").textContent = "0"; $("mealNum").textContent = "0"; $("mealNum").classList.remove("na"); $("nyNum").textContent = "0";
