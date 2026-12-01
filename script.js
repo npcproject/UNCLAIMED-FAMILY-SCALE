@@ -224,7 +224,7 @@ $("btnExt").onclick = () => {
 $("btnBack").onclick = () => { if (isOn("s-extend")) go("s-result","報告完成"); };
 
 /* ---------- 重置：清除所有輸入、動畫、計時器與延伸互動狀態 ---------- */
-function reset(){
+function reset(redo = false){
   clearAll(); who = ""; meal = null; cur = null; extPick = null;
   ["ageInput","myAgeInput"].forEach(i=>$(i).value = "");
   $("errMsg").textContent = "";
@@ -234,9 +234,15 @@ function reset(){
   ["whoTag","baseTag","reportNo","loadNo","loadText","extBaseLbl","extNewLbl","extDiff","extScope"].forEach(i=>$(i).textContent = "");
   $("extNew").textContent = "--"; $("loadBar").style.width = "0";
   setActive("ageInput");
-  go("s-idle","待機");
+ if (redo === true) {
+  go("s-input","登記中");
+  armIdle();
+} else {
+ ["btnEnd","btnEnd2"].forEach(i => $(i).onclick = () => reset());
+$("btnRedo").onclick = () => reset(true);
   if (swReg) swReg.update().catch(()=>{});
-  if (swUpdated) location.reload();                 // 有新版本時，在回到待機首頁才重新載入
+  if (swUpdated) location.reload();
+}
 }
 ["btnEnd","btnEnd2","btnRedo"].forEach(i => $(i).onclick = reset);
 
