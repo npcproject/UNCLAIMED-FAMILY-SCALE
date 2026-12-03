@@ -14,6 +14,8 @@
 }
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
+@supports (height:100dvh){html,body{height:100dvh}}   /* 動態視窗高度：手機網址列伸縮時不被裁切 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font-family:var(--font-sans);display:flex;flex-direction:column;
   overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;touch-action:manipulation;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -72,7 +74,6 @@ h2{font-size:clamp(28px,5vmin,60px);font-weight:700;letter-spacing:.06em}
 .rv{opacity:0;transform:translateY(10px);transition:opacity 900ms,transform 900ms}
 .rv.show{opacity:1;transform:none}
 [hidden]{display:none!important}
-@media (orientation:portrait){.pair{flex-direction:column}.item{flex-direction:row;align-items:baseline;gap:2vmin;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.scale-line i{animation:none}}
 
 /* 兩個年齡欄位：橫式並排，直式（空間不足時）自動換行 */
@@ -127,7 +128,7 @@ img,a{-webkit-user-drag:none;user-drag:none}
   #s-input .choice{min-height:52px}
   #s-input .step{width:52px;height:52px;font-size:30px}
   #s-input .age-input{height:62px;font-size:clamp(36px,6.4vmin,60px)}
-  #s-input .key{min-height:42px}
+  #s-input .key{min-height:44px}
   #s-input .meal-opt{min-height:48px}
   #s-input .input-left{gap:1.6vmin}
   #s-input .error{min-height:1.2em}
@@ -145,4 +146,73 @@ img,a{-webkit-user-drag:none;user-drag:none}
 .result-number .result-unit {
   font-size: 20px;
   font-weight: 400;
+}
+
+
+/* =====================================================================
+   響應式排版（RWD）
+   ===================================================================== */
+/* 所有畫面：內容放不下時可垂直捲動；放得下時維持置中（auto margin 取代 justify-content:center，
+   避免內容過高時頂端被裁掉）。平板與電腦在內容放得下時，外觀與先前相同。 */
+main,.stage{overflow-x:hidden}
+.stage{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;justify-content:flex-start}
+.stage>:first-child{margin-top:auto}
+.stage>:last-child{margin-bottom:auto}
+.stage>*{max-width:100%;min-width:0}
+.lead,.quote,.over{overflow-wrap:anywhere}
+
+/* 手機（寬度 600px 以下，直式為主） */
+@media (max-width:600px){
+  .bar{flex-wrap:wrap;gap:2px 12px;padding:10px 16px;font-size:12px}
+  .stage{padding:20px 20px 28px;gap:18px}
+  h1{font-size:clamp(30px,9.6vw,44px);letter-spacing:.06em;line-height:1.25;text-wrap:balance;overflow-wrap:anywhere}
+  h2{font-size:clamp(22px,6.4vw,30px);line-height:1.3;text-wrap:balance}
+  .lead{font-size:clamp(17px,4.8vw,22px);letter-spacing:.05em;line-height:1.6;text-wrap:balance}
+  .small{font-size:13px}
+  .scale-line{width:min(70vw,320px)}
+  .btn{min-width:min(100%,320px);min-height:56px;padding:0 24px;font-size:20px;letter-spacing:.12em}
+  /* 登記頁 */
+  #s-input{gap:16px}
+  .label,#s-input .label{font-size:15px}
+  .choices{width:100%;gap:8px;flex-wrap:nowrap}
+  #s-input .choice{flex:1;min-width:0;min-height:52px;padding:0 4px;font-size:17px}
+  .ages{flex-direction:column;align-items:center;gap:14px;width:100%}
+  .stepper{gap:10px}
+  #s-input .step{width:52px;height:52px;font-size:30px}
+  #s-input .age-input{width:96px;min-width:0;height:60px;font-size:38px}
+  .unit{font-size:18px}
+  .input-grid{flex-direction:column;gap:16px;width:100%}
+  .input-left{gap:16px;width:100%}
+  .keypad{width:min(100%,320px);gap:8px}
+  #s-input .key{min-height:56px;font-size:26px}
+  #s-input .key.fn{font-size:17px}
+  .meal{width:100%}
+  .meal-grid{grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
+  .meal-opt,#s-input .meal-opt{min-height:52px;padding:6px 4px;font-size:15px}
+  .error{font-size:15px;min-height:1.4em}
+  /* 測量中 */
+  .progress{width:min(80vw,360px)}
+  .readout{font-size:26px}
+  /* 報告頁：大數字依螢幕寬度縮放，避免超出容器 */
+  .lcd{width:100%;padding:18px 14px}
+  #daysNum{font-size:clamp(48px,17vw,100px)}
+  .daysUnit{font-size:clamp(20px,6vw,34px);margin-left:6px}
+  .pair{width:100%;flex-direction:column;gap:12px;margin-top:14px}
+  .item{padding:14px}
+  .item b{font-size:clamp(38px,12vw,60px)}
+  .item span{font-size:15px}
+  .over{font-size:clamp(22px,6vw,30px);padding:16px 0}
+  .quote{max-width:100%;font-size:clamp(17px,4.6vw,22px);letter-spacing:.06em}
+  .note{max-width:100%;font-size:12.5px}
+  .actions{flex-direction:column;width:100%;gap:12px}
+  .actions .btn{width:100%;min-height:52px;padding:0 16px;font-size:18px}
+  /* 延伸互動頁 */
+  .ext-cmp{flex-direction:column;width:100%}
+  #extChoices{width:100%}
+  .ext-diff{font-size:clamp(18px,5vw,24px)}
+}
+
+/* 平板／電腦：報告頁略收緊垂直間距，確保大數字在單一畫面內完整呈現 */
+@media (min-width:601px){
+  #s-result{gap:1.8vmin;padding-top:2vmin;padding-bottom:2vmin}
 }

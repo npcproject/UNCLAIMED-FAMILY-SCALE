@@ -55,6 +55,7 @@ const isOn = id => $(id).classList.contains("active");
 const pad = (n,l=4) => String(n).padStart(l,"0");
 function go(id, status){            // 切換階段
   stages.forEach(s => s.classList.toggle("active", s.id === id));
+  const to = $(id); if (to) to.scrollTop = 0; window.scrollTo(0,0);   // 切換頁面時回到頂端，避免停留在上一頁底部
   $("statusText").textContent = "狀態：" + status;
   armIdle();
 }
