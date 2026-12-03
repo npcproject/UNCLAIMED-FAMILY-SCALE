@@ -234,17 +234,19 @@ function reset(redo = false){
   ["whoTag","baseTag","reportNo","loadNo","loadText","extBaseLbl","extNewLbl","extDiff","extScope"].forEach(i=>$(i).textContent = "");
   $("extNew").textContent = "--"; $("loadBar").style.width = "0";
   setActive("ageInput");
- if (redo === true) {
-  go("s-input","登記中");
-  armIdle();
-} else {
- ["btnEnd","btnEnd2"].forEach(i => $(i).onclick = () => reset());
+
+  if (redo === true) {
+    go("s-input","登記中");
+    armIdle();
+  } else {
+    go("s-idle","待機");
+    if (swReg) swReg.update().catch(()=>{});
+    if (swUpdated) location.reload();
+  }
+}
+["btnEnd","btnEnd2"].forEach(i => $(i).onclick = () => reset());
 $("btnRedo").onclick = () => reset(true);
-  if (swReg) swReg.update().catch(()=>{});
-  if (swUpdated) location.reload();
-}
-}
-["btnEnd","btnEnd2","btnRedo"].forEach(i => $(i).onclick = reset);
+
 
 /* ---------- 閒置偵測：N 秒無操作自動返回，最後 10 秒顯示提示 ---------- */
 function armIdle(){
