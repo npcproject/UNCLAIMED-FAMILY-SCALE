@@ -247,6 +247,8 @@ function reset(redo = false){
 }
 ["btnEnd","btnEnd2"].forEach(i => $(i).onclick = () => reset());
 $("btnRedo").onclick = () => reset(true);
+/* 輸入頁「返回首頁」：清空本次輸入與狀態，回到歡迎頁（不重新載入網頁） */
+$("btnHome").onclick = () => { if (!isOn("s-input")) return; reset(); };
 
 
 /* ---------- 閒置偵測：N 秒無操作自動返回，最後 10 秒顯示提示 ---------- */
