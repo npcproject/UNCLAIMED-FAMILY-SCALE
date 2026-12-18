@@ -113,7 +113,7 @@ h2{font-family:var(--font-serif);font-size:clamp(24px,4vmin,48px);font-weight:50
 img,a{-webkit-user-drag:none;user-drag:none}
 /* 結果頁底部三顆按鈕：縮小寬度，空間不足時換行 */
 .actions{flex-wrap:wrap;justify-content:center}
-.actions .btn{min-width:0;padding:0 3vmin;font-size:clamp(18px,2.6vmin,30px)}
+.actions .btn{min-width:0;padding:0 3vmin;font-size:clamp(16px,2vmin,22px);font-weight:400;letter-spacing:.1em}
 /* 延伸互動 */
 .ext-cmp{display:flex;gap:2vmin;width:min(86vw,900px)}
 .ext-cmp .item{flex-direction:column;align-items:center}
