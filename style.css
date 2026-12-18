@@ -1,15 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap');
 /* ===== 色彩集中管理：依展覽主視覺修改這裡即可 ===== */
 :root{
-  --paper:#e5e2d9;      /* 頁面底色（牛皮紙灰）*/
-  --paper-2:#d9d5c9;    /* 次要底色、分隔線 */
-  --ink:#22271f;        /* 主要文字 */
-  --ink-soft:#5d6358;   /* 次要文字 */
-  --lcd-bg:#2b3328;     /* 電子顯示器底色 */
-  --lcd-text:#dbe8a6;   /* 電子顯示器數字 */
-  --accent:#b5432c;     /* 標籤紅：按鈕、提示 */
-  --accent-ink:#fbf6ec; /* 按鈕上的文字 */
+    --paper:#FAF5E8;
+  --paper-2:#E8DCC5;
+  --ink:#38291E;
+  --ink-soft:#704522;
+  --lcd-bg:#E8DCC5;
+  --lcd-text:#38291E;
+  --accent:#704522;
+  --accent-ink:#FAF5E8;
   --font-mono:"SF Mono","Menlo","Courier New",ui-monospace,monospace;
-  --font-sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    --font-sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --font-serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
   --fade:600ms;         /* 畫面切換時間 */
 }
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -27,47 +29,47 @@ main{flex:1;position:relative;min-height:0}
 .stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:3.2vmin;padding:4vmin 6vmin;text-align:center;opacity:0;visibility:hidden;transition:opacity var(--fade),visibility var(--fade)}
 .stage.active{opacity:1;visibility:visible}
-h1{font-size:clamp(44px,9vmin,110px);font-weight:900;letter-spacing:.08em}
-h2{font-size:clamp(28px,5vmin,60px);font-weight:700;letter-spacing:.06em}
-.lead{font-size:clamp(22px,3.6vmin,44px);letter-spacing:.12em}
+h1{font-family:var(--font-serif);font-size:clamp(32px,6.5vmin,80px);font-weight:500;letter-spacing:.12em}
+h2{font-family:var(--font-serif);font-size:clamp(24px,4vmin,48px);font-weight:500;letter-spacing:.1em}
+.lead{font-size:clamp(16px,2.6vmin,32px);font-weight:400;letter-spacing:.1em;line-height:1.8}
 /* 待機：一條小方塊在秤線上緩慢擺動 */
 .scale-line{width:min(60vmin,520px);height:2px;background:var(--ink);position:relative;margin:1vmin 0 3vmin}
 .scale-line i{position:absolute;top:-9px;left:0;width:20px;height:20px;background:var(--accent);animation:sway 5s ease-in-out infinite alternate}
 @keyframes sway{to{left:calc(100% - 20px)}}
 /* 按鈕：大面積觸控 */
-.btn{min-width:min(44vmin,380px);min-height:72px;padding:0 6vmin;font:700 clamp(22px,3.2vmin,36px) var(--font-sans);letter-spacing:.2em;
-  color:var(--accent-ink);background:var(--accent);border:0;border-radius:6px;cursor:pointer;transition:transform .12s}
+.btn{min-width:min(38vmin,320px);min-height:56px;padding:0 5vmin;font:500 clamp(18px,2.6vmin,28px) var(--font-sans);letter-spacing:.12em;
+  color:var(--accent-ink);background:var(--accent);border:0;border-radius:3px;cursor:pointer;transition:transform .12s}
 .btn:active{transform:scale(.96)}
-.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink-soft);border:1px solid var(--accent)}
 .field{display:flex;flex-direction:column;align-items:center;gap:1.6vmin}
 .label{font-size:clamp(18px,2.6vmin,30px);color:var(--ink-soft);letter-spacing:.12em}
 .choices{display:flex;gap:2vmin;flex-wrap:wrap;justify-content:center}
-.choice{min-width:20vmin;min-height:72px;padding:0 3vmin;font:600 clamp(20px,3vmin,34px) var(--font-sans);background:transparent;
-  color:var(--ink);border:2px solid var(--ink);border-radius:6px;cursor:pointer}
-.choice.on{background:var(--ink);color:var(--paper)}
+.choice{min-width:20vmin;min-height:56px;padding:0 3vmin;font:400 clamp(16px,2.4vmin,28px) var(--font-sans);background:transparent;
+  color:var(--ink);border:1px solid rgba(112,69,34,.45);border-radius:3px;cursor:pointer}
+.choice.on{background:rgba(112,69,34,.15);color:var(--accent);border-color:var(--accent)}
 .stepper{display:flex;align-items:center;gap:2vmin}
-.step{width:76px;height:76px;font:700 40px var(--font-mono);background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:6px;cursor:pointer}
-.age-input{width:15vmin;min-width:120px;height:92px;text-align:center;font:700 clamp(48px,8vmin,90px) var(--font-mono);color:var(--lcd-text);
-  background:var(--lcd-bg);border:0;border-radius:6px;outline:none}
-.age-input.active{box-shadow:0 0 0 3px var(--accent)}
+.step{width:60px;height:60px;font:400 30px var(--font-sans);background:transparent;color:var(--ink);border:1px solid rgba(112,69,34,.45);border-radius:3px;cursor:pointer}
+.age-input{width:15vmin;min-width:120px;height:80px;text-align:center;font:500 clamp(36px,6vmin,64px) var(--font-sans);color:var(--lcd-text);
+  background:var(--lcd-bg);border:1px solid rgba(112,69,34,.25);border-radius:3px;outline:none}
+.age-input.active{box-shadow:0 0 0 1px var(--accent);border-color:var(--accent)}
 .unit{font-size:clamp(20px,3vmin,32px)}
 .error{min-height:1.6em;font-size:clamp(16px,2.4vmin,26px);color:var(--accent)}
 /* 測量中 */
-.progress{width:min(70vmin,600px);height:18px;border:2px solid var(--ink);padding:2px}
-.progress i{display:block;height:100%;width:0;background:var(--ink)}
-.readout{font-size:clamp(28px,5vmin,56px)}
+.progress{width:min(70vmin,600px);height:6px;border:0;background:var(--paper-2);padding:0}
+.progress i{display:block;height:100%;width:0;background:var(--accent)}
+.readout{font-family:var(--font-serif);font-size:clamp(22px,3.8vmin,42px);font-weight:400;letter-spacing:.1em}
 /* 結果 */
-.lcd{background:var(--lcd-bg);color:var(--lcd-text);padding:3vmin 8vmin;border-radius:8px;width:min(86vw,900px)}
-.lcd .small{color:var(--lcd-text);opacity:.7}
-.days{font-family:var(--font-mono);line-height:1.05;margin:1vmin 0}
-#daysNum{font-size:clamp(80px,19vmin,230px);font-weight:700;letter-spacing:.02em}
-.daysUnit{font-size:clamp(28px,5vmin,60px);margin-left:1.5vmin}
-.pair{display:flex;gap:2vmin;margin-top:2.4vmin;width:min(86vw,900px)}
-.item{flex:1;border:2px solid var(--ink);border-radius:6px;padding:2vmin;display:flex;flex-direction:column;gap:.6vmin}
-.item b{font:700 clamp(44px,8vmin,96px) var(--font-mono)}
-.item span{font-size:clamp(15px,2.2vmin,26px);color:var(--ink-soft)}
-.over{font-size:clamp(26px,4vmin,48px);letter-spacing:.1em;padding:6vmin 0}
-.quote{font-size:clamp(20px,3.2vmin,38px);letter-spacing:.1em;line-height:1.6;max-width:80vw}
+.lcd{background:var(--paper-2);color:var(--ink);padding:3vmin 8vmin;border-radius:3px;width:min(86vw,900px)}
+.lcd .small{color:var(--ink-soft);opacity:.85}
+.days{font-family:var(--font-serif);line-height:1.2;margin:1.5vmin 0}
+#daysNum{font-size:clamp(64px,16vmin,180px);font-weight:500;letter-spacing:.04em}
+.daysUnit{font-size:clamp(22px,4vmin,48px);margin-left:1.5vmin}
+.pair{display:flex;gap:3vmin;margin-top:2.4vmin;width:min(86vw,900px)}
+.item{flex:1;border:1px solid rgba(112,69,34,.25);border-radius:3px;padding:2.5vmin;display:flex;flex-direction:column;gap:1vmin}
+.item b{font:500 clamp(36px,6.5vmin,80px) var(--font-serif)}
+.item span{font-size:clamp(14px,2vmin,24px);color:var(--ink-soft)}
+.over{font-family:var(--font-serif);font-size:clamp(22px,3.5vmin,42px);letter-spacing:.12em;padding:6vmin 0}
+.quote{font-family:var(--font-serif);font-size:clamp(18px,2.8vmin,32px);letter-spacing:.12em;line-height:1.9;max-width:80vw}
 .note{font-size:clamp(14px,1.9vmin,22px);color:var(--ink-soft);max-width:80vw}
 .actions{display:flex;gap:3vmin}
 /* 結果依序淡入（時間在 script.js 控制）*/
@@ -83,21 +85,21 @@ h2{font-size:clamp(28px,5vmin,60px);font-weight:700;letter-spacing:.06em}
 /* 畫面數字鍵 */
 .input-grid{display:flex;align-items:center;justify-content:center;gap:5vmin}
 .input-left{display:flex;flex-direction:column;align-items:center;gap:3vmin}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vmin;width:min(40vmin,300px)}
-.key{min-height:clamp(54px,8.2vmin,80px);font:700 clamp(22px,3.4vmin,36px) var(--font-mono);color:var(--ink);background:transparent;
-  border:2px solid var(--ink);border-radius:6px;cursor:pointer}
-.key.fn{font:600 clamp(16px,2.4vmin,26px) var(--font-sans);letter-spacing:.1em}
-.key:active{background:var(--ink);color:var(--paper)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8vmin;width:min(40vmin,300px)}
+.key{min-height:clamp(48px,7vmin,68px);font:400 clamp(20px,3vmin,30px) var(--font-sans);color:var(--ink);background:transparent;
+  border:1px solid rgba(112,69,34,.45);border-radius:3px;cursor:pointer}
+.key.fn{font:400 clamp(14px,2vmin,22px) var(--font-sans);letter-spacing:.1em}
+.key:active{background:rgba(112,69,34,.15);color:var(--accent)}
 @media (orientation:portrait){.input-grid{flex-direction:column;gap:3vmin}.keypad{width:min(58vmin,440px)}}
 
 /* 共餐頻率選項（5 欄，兩列排完 9 個） */
 .meal{display:flex;flex-direction:column;align-items:center;gap:1.2vmin;width:min(92vw,900px)}
-.meal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vmin;width:100%}
-.meal-opt{min-height:clamp(52px,7.4vmin,68px);padding:0 1vmin;font:600 clamp(15px,2.2vmin,22px)/1.25 var(--font-sans);color:var(--ink);
-  background:transparent;border:2px solid var(--ink);border-radius:6px;cursor:pointer}
-.meal-opt.on{background:var(--ink);color:var(--paper)}
+.meal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8vmin;width:100%}
+.meal-opt{min-height:clamp(48px,6.8vmin,60px);padding:0 1vmin;font:400 clamp(15px,2vmin,22px)/1.5 var(--font-sans);color:var(--ink);
+  background:transparent;border:1px solid rgba(112,69,34,.45);border-radius:3px;cursor:pointer}
+.meal-opt.on{background:rgba(112,69,34,.15);color:var(--accent);border-color:var(--accent)}
 /* 輸入頁新增一題後，略為收緊間距讓整頁維持單一畫面 */
-#s-input{gap:2vmin}
+#s-input{gap:2.8vmin}
 #s-input .label{font-size:clamp(16px,2.2vmin,26px)}
 #s-input .choice{min-height:60px}
 #s-input .step{width:60px;height:60px}
