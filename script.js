@@ -68,8 +68,9 @@ function go(id, status){            // 切換階段
 /* ---------- 計算邏輯（單獨成函式，方便修改）---------- */
 function mealsFor(years, i){ const p = CONFIG.mealOptions[i].perYear; return p === null ? null : Math.floor(years * p); }
 function calculate(age, myAge, mealIdx){
-  // 相處時間取決於「先走到基準的那一位」：以兩人中較大的年齡計算
-  const gap = CONFIG.lifespan - Math.max(age, myAge);
+// 依盤點對象套用不同壽命基準，取兩人較短的剩餘時間
+const lifespan = CONFIG.lifespanByWho[who] ?? CONFIG.lifespan;
+const gap = Math.min(lifespan - age, CONFIG.lifespan - myAge);
   const special = gap <= 0;                                  // 已達或超過基準：改為「接下來的一年」
   const years = special ? CONFIG.specialYears : gap;
   return { special, years,
@@ -164,7 +165,7 @@ function showResult(age, myAge, mealIdx){
  go("s-result","盤點完成");
  $("reportNo").textContent = "庫存盤點報告 NO." + pad(Math.floor(Math.random()*9000)+1000);
   $("whoTag").textContent = "盤點對象：" + (who==="家人" ? "其他家人" : who) + "　／　" + age + " 歲";
-  $("baseTag").textContent = "以 " + CONFIG.lifespan + " 歲為情境模擬基準";
+ $("baseTag").textContent = "對方 " + (CONFIG.lifespanByWho[who] ?? CONFIG.lifespan) + " 歲／自身 " + CONFIG.lifespan + " 歲為情境模擬基準";
   document.querySelectorAll(".rv").forEach(e=>e.classList.remove("show"));
   $("daysNum").textContent = "0"; $("mealNum").textContent = "0"; $("mealNum").classList.remove("na"); $("nyNum").textContent = "0";
   $("rvDays").hidden = $("rvNy").hidden = r.special;     // 特殊畫面：只留共餐區塊
