@@ -33,9 +33,28 @@ h1{font-family:var(--font-serif);font-size:clamp(32px,6.5vmin,80px);font-weight:
 h2{font-family:var(--font-serif);font-size:clamp(24px,4vmin,48px);font-weight:500;letter-spacing:.1em}
 .lead{font-size:clamp(16px,2.6vmin,32px);font-weight:400;letter-spacing:.1em;line-height:1.8}
 /* 待機：一條小方塊在秤線上緩慢擺動 */
-.scale-line{width:min(60vmin,520px);height:2px;background:var(--ink);position:relative;margin:1vmin 0 3vmin}
-.scale-line i{position:absolute;top:-9px;left:0;width:20px;height:20px;background:var(--accent);animation:sway 5s ease-in-out infinite alternate}
-@keyframes sway{to{left:calc(100% - 20px)}}
+.scale-line {
+  width: min(60vmin, 520px);
+  height: 2px;
+  background: var(--ink);
+  position: relative;
+  margin: 45px 0 40px;
+}
+
+.scale-line i {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 80px;
+  height: 80px;
+  transform: translateY(-50%);
+  background: url("npc.webp") center / contain no-repeat;
+  animation: sway 5s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  to { left: calc(100% - 80px); }
+}
 /* 按鈕：大面積觸控 */
 .btn{min-width:min(38vmin,320px);min-height:56px;padding:0 5vmin;font:500 clamp(18px,2.6vmin,28px) var(--font-sans);letter-spacing:.12em;
   color:var(--accent-ink);background:var(--accent);border:0;border-radius:3px;cursor:pointer;transition:transform .12s}
