@@ -1,11 +1,11 @@
 /* Service Worker：離線快取。
    ★ 每次修改網站任何檔案後，請把下面的 VERSION 改成新的版本號（例如 v1.0.1），
      iPad 重新連線並開啟網頁時就會自動更新，不會卡在舊版。 */
-const VERSION = "v1.0.11";
+const VERSION = "v1.0.12";
 const CACHE = "unclaimed-" + VERSION;
-// 需要離線使用的檔案（全部使用相對路徑，支援 GitHub Pages 子路徑）
+// 需要離線使用的檔案
 const FILES = ["./","./index.html","./style.css","./script.js","./manifest.json",
-  "./icons/icon-192.png","./icons/icon-512.png","./icons/apple-touch-icon.png"];
+  "./icons/icon-192.png","./icons/icon-512.png","./icons/apple-touch-icon.png","./npc.webp"];
 
 self.addEventListener("install", e => {
   // cache:"reload" 略過瀏覽器 HTTP 快取，確保抓到最新檔案
